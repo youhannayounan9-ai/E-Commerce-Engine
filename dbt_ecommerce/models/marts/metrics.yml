@@ -1,0 +1,78 @@
+version: 2
+
+semantic_models:
+  - name: ecommerce_orders
+    description: "Order-grain semantic model governing core e-commerce revenue, volume, and AOV KPIs."
+    model: ref('fct_orders')
+    defaults:
+      agg_time_dimension: order_date
+
+    entities:
+      - name: order_id
+        type: primary
+      - name: customer_id
+        type: foreign
+
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: status
+        type: categorical
+      - name: acquisition_channel
+        type: categorical
+      - name: city_clean
+        type: categorical
+      - name: is_weekend
+        type: categorical
+      - name: is_split_payment
+        type: categorical
+
+    measures:
+      - name: paid_revenue_measure
+        description: "Total reconciled paid revenue (items_net + shipping_fee) across all orders."
+        agg: sum
+        expr: paid_revenue
+      - name: delivered_net_revenue_measure
+        description: "Total net item revenue for delivered orders."
+        agg: sum
+        expr: delivered_net_revenue
+      - name: delivered_orders_measure
+        description: "Count of delivered orders."
+        agg: sum
+        expr: is_delivered
+      - name: total_orders_measure
+        description: "Total order count."
+        agg: count
+        expr: order_id
+
+metrics:
+  - name: paid_revenue
+    label: "Paid Revenue ($)"
+    description: "Governed total reconciled paid revenue (items_net + shipping_fee) matching payment settlements to $0.00."
+    type: simple
+    type_params:
+      measure: paid_revenue_measure
+
+  - name: delivered_net_revenue
+    label: "Delivered Net Revenue ($)"
+    description: "Governed net item revenue from delivered orders excluding cancelled and returned orders."
+    type: simple
+    type_params:
+      measure: delivered_net_revenue_measure
+
+  - name: delivered_orders
+    label: "Delivered Orders"
+    description: "Governed count of fulfilled, delivered orders."
+    type: simple
+    type_params:
+      measure: delivered_orders_measure
+
+  - name: aov
+    label: "Average Order Value ($)"
+    description: "Governed weighted Average Order Value (delivered_net_revenue / delivered_orders) — never AVG of monthly AOV."
+    type: ratio
+    type_params:
+      numerator: delivered_net_revenue
+      denominator: delivered_orders

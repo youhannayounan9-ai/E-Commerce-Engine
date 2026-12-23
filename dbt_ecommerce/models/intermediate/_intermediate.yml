@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_order_reconciliation
+    description: >
+      Pre-aggregated order-grain financial reconciliation combining stg_orders,
+      order-level stg_order_items (with COGS), and order-level stg_payments so
+      split payments never trigger M:N Cartesian fan-out.
+    columns:
+      - name: order_id
+        description: "Unique reconciled order identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Foreign key to stg_customers."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: paid_amount
+        description: "Total reconciled payment amount across all splits (items_net + shipping_fee)."
+        data_tests:
+          - not_null
+      - name: reconciliation_diff
+        description: "Absolute difference between expected_order_total and paid_amount (must be <= $0.01)."
+        data_tests:
+          - not_null

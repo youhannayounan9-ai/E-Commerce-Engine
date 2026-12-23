@@ -1,0 +1,94 @@
+{
+  "runtime_seconds": 0.226,
+  "eda": {
+    "delivered_orders_profiled": 100800,
+    "events_profiled": 600000,
+    "unique_visitors": 25000,
+    "null_product_id_events": 89662,
+    "order_value_distribution": {
+      "mean_usd": 390.98,
+      "std_usd": 400.3,
+      "median_usd": 267.5,
+      "q1_usd": 120.78,
+      "q3_usd": 522.19,
+      "iqr_usd": 401.41,
+      "p95_usd": 1176.79,
+      "p99_usd": 1946.29,
+      "skewness": 2.4432,
+      "kurtosis": 9.2419,
+      "upper_iqr_fence_usd": 1124.3,
+      "lower_iqr_fence_usd": 0.0,
+      "outlier_count": 5682,
+      "outlier_share_pct": 5.64
+    },
+    "q4_seasonality": {
+      "q4_2025_avg_monthly_delivered_rev_usd": 2916805.92,
+      "non_q4_avg_monthly_delivered_rev_usd": 2044039.39,
+      "q4_vs_baseline_lift_pct": 42.7,
+      "peak_month": "2025-12",
+      "peak_month_delivered_rev_usd": 3456517.91,
+      "jan_2025_delivered_rev_usd": 1281086.97,
+      "peak_vs_jan_2025_lift_pct": 169.81
+    }
+  },
+  "ab_test": {
+    "experiment_name": "Checkout Flow Redesign (50/50 User-Hashed A/B Test)",
+    "methodology_note": "Users split deterministically 50/50 via SHA-256(customer_id); Control (A) reflects observed clickstream purchase conversion while Treatment (B) simulates a realistic +1.2 pp checkout redesign CVR lift with unchanged order-value distribution.",
+    "power_analysis": {
+      "baseline_cvr_pct": 11.0,
+      "target_mde_pp": 1.2,
+      "alpha": 0.05,
+      "target_power": 0.8,
+      "required_n_per_arm_statsmodels": 11172,
+      "required_n_per_arm_manual": 11178,
+      "actual_n_per_arm_min": 12498,
+      "adequately_powered": true,
+      "achieved_power": 0.8421
+    },
+    "srm_check": {
+      "control_n": 12502,
+      "treatment_n": 12498,
+      "total_n": 25000,
+      "control_share_pct": 50.008,
+      "treatment_share_pct": 49.992,
+      "chi2_stat": 0.0006,
+      "p_value": 0.9798,
+      "threshold_alpha": 0.01,
+      "passed": true
+    },
+    "primary_metric_cvr": {
+      "control_conversions": 1385,
+      "treatment_conversions": 1511,
+      "control_cvr_pct": 11.0782,
+      "treatment_cvr_pct": 12.0899,
+      "absolute_lift_pp": 1.0117,
+      "relative_lift_pct": 9.13,
+      "z_stat": 2.4992,
+      "p_value": 0.0124476,
+      "ci_95_low_pp": 0.2184,
+      "ci_95_high_pp": 1.805,
+      "statistically_significant": true,
+      "formula_handcheck_verified": true
+    },
+    "guardrail_metric_aov": {
+      "control_orders": 49785,
+      "treatment_orders": 51015,
+      "control_aov_usd": 390.73,
+      "treatment_aov_usd": 391.23,
+      "aov_diff_usd": 0.51,
+      "welch_t_stat": 0.2013,
+      "welch_p_value": 0.8404,
+      "guardrail_passed": true
+    },
+    "business_impact": {
+      "decision": "SHIP",
+      "annualized_visitors": 16666.7,
+      "weighted_aov_usd": 390.98,
+      "incremental_annual_conversions": 168.6,
+      "projected_annual_revenue_lift_usd": 65926.57,
+      "projected_annual_revenue_ci_low_usd": 14230.57,
+      "projected_annual_revenue_ci_high_usd": 117622.57,
+      "recommendation": "SHIP: Roll out the redesigned checkout flow to 100% of traffic after passing SRM (p=0.9798) and delivering a statistically significant +1.01 pp conversion lift (11.08% to 12.09%, 95% CI [+0.22 pp, +1.81 pp], Z=2.50, p=0.01245). Guardrail validation via Welch's t-test confirms zero AOV degradation (Control $390.73 vs. Treatment $391.23, diff $+0.51, t=0.20, p=0.8404). At the observed annual traffic run-rate (16,667 visitors/yr) and $390.98 weighted AOV, shipping is projected to generate $65,926.57 in incremental first-order annual revenue (95% CI: $14,230.57 to $117,622.57)."
+    }
+  }
+}

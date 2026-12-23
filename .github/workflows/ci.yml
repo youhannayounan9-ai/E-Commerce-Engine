@@ -1,0 +1,56 @@
+name: E-Commerce Analytics CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    name: Synthetic Ingest, dbt Build & pytest Trap Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Git hygiene (zero tracked data/secrets)
+        run: |
+          LEAKED=$(git ls-files data/ .venv/ '*.duckdb' '*.duckdb.wal' '.env' '*service-account*.json' || true)
+          if [ -n "$LEAKED" ]; then
+            echo "ERROR: Prohibited data or secret files tracked in Git:"
+            echo "$LEAKED"
+            exit 1
+          fi
+          echo "Git hygiene OK: 0 raw data or secret files tracked."
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate deterministic quick sample dataset & Parquet lake (~1s)
+        run: python scripts/generate_data.py --quick --export-parquet
+
+      - name: Build & test dbt-duckdb + MetricFlow project
+        working-directory: dbt_ecommerce
+        run: |
+          dbt debug --profiles-dir .
+          dbt build --profiles-dir . --warn-error
+
+      - name: Export dbt marts & verify Polars EDA / A/B test
+        run: |
+          python analytics_py/ab_test_and_eda.py --dry-run
+
+      - name: Run pytest SQL Trap Audit & numeric parity guardrails
+        run: pytest -v
