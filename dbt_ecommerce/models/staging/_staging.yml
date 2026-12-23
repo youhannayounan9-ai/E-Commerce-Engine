@@ -1,0 +1,122 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned customer dimension with normalized emails, extracted domains, and whitespace-collapsed Title-Case cities."
+    columns:
+      - name: customer_id
+        description: "Primary key of the registered customer."
+        data_tests:
+          - unique
+          - not_null
+      - name: email_clean
+        description: "Lowercased, trimmed customer email address."
+        data_tests:
+          - not_null
+      - name: email_domain
+        description: "Domain portion extracted from email_clean."
+        data_tests:
+          - not_null
+      - name: city_clean
+        description: "Trimmed, single-spaced, Title-Cased city name."
+        data_tests:
+          - not_null
+      - name: acquisition_channel
+        description: "Marketing acquisition channel."
+        data_tests:
+          - not_null
+
+  - name: stg_products
+    description: "Cleaned product catalog with list price, unit cost, and unit gross margin."
+    columns:
+      - name: product_id
+        description: "Primary key of the product SKU."
+        data_tests:
+          - unique
+          - not_null
+      - name: category
+        description: "Product category (8 categories)."
+        data_tests:
+          - not_null
+
+  - name: stg_orders
+    description: "Cleaned checkout orders with UTC calendar features and inter-order gap."
+    columns:
+      - name: order_id
+        description: "Primary key of the checkout order."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Foreign key to stg_customers."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: status
+        description: "Order fulfillment status."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'cancelled', 'returned']
+
+  - name: stg_order_items
+    description: "Line items with precomputed gross_line_amount and net_line_amount."
+    columns:
+      - name: item_id
+        description: "Primary key of the order line item."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Foreign key to stg_orders."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: product_id
+        description: "Foreign key to stg_products."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+  - name: stg_payments
+    description: "Order payment records including 10% split payments."
+    columns:
+      - name: payment_id
+        description: "Primary key of the payment transaction."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Foreign key to stg_orders."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+  - name: stg_events
+    description: "Clickstream events across the 4-step user funnel (nullable product_id preserved)."
+    columns:
+      - name: event_id
+        description: "Primary key of the clickstream event."
+        data_tests:
+          - unique
+          - not_null
+      - name: event_type
+        description: "Funnel step type."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['view', 'add_to_cart', 'checkout', 'purchase']

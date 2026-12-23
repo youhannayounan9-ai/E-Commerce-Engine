@@ -1,0 +1,9 @@
+dbt_ecommerce:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../ecommerce_dbt.duckdb') }}"
+      threads: 4
+      extensions:
+        - parquet

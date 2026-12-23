@@ -1,0 +1,60 @@
+{
+  "window": "2025-01-01 to 2026-06-30 (18 months, UTC)",
+  "financials": {
+    "total_orders": 120000,
+    "delivered_orders": 100800,
+    "gross_revenue_usd": 49735049.06,
+    "net_revenue_usd": 46895618.69,
+    "discount_leakage_usd": 2839430.38,
+    "delivered_net_revenue_usd": 39411008.6,
+    "paid_revenue_usd": 47598637.8,
+    "weighted_aov_usd": 390.98,
+    "avg_gross_margin_pct": 40.37,
+    "reconciliation_variance_usd": 0.0,
+    "peak_month": "2025-12",
+    "peak_month_delivered_rev_usd": 3456517.91,
+    "peak_month_delivered_orders": 8819,
+    "jan_2025_delivered_rev_usd": 1281086.97,
+    "peak_vs_jan_2025_lift_pct": 169.8,
+    "q4_2025_delivered_rev_usd": 8750417.75,
+    "q4_2025_avg_monthly_rev_usd": 2916805.92
+  },
+  "channels": {
+    "top_channel_1": "Organic Search",
+    "top_channel_1_rev_usd": 11155964.51,
+    "top_channel_2": "Paid Social",
+    "top_channel_2_rev_usd": 8502326.71,
+    "top2_combined_rev_usd": 19658291.22,
+    "top2_share_pct": 49.9
+  },
+  "customers_rfm": {
+    "total_delivered_buyers": 20520,
+    "vip_buyers": 3600,
+    "vip_share_pct": 17.54,
+    "vip_revenue_usd": 18689281.17,
+    "vip_revenue_share_pct": 47.4,
+    "vip_avg_ltv_usd": 5191.47,
+    "at_risk_buyers": 5972,
+    "at_risk_share_pct": 29.1,
+    "at_risk_revenue_usd": 7068710.35,
+    "at_risk_avg_recency_days": 245.3
+  },
+  "checkout_ab_test": {
+    "decision": "SHIP",
+    "total_users": 25000,
+    "srm_p_value": 0.9798,
+    "control_cvr_pct": 11.08,
+    "treatment_cvr_pct": 12.09,
+    "absolute_lift_pp": 1.01,
+    "ci_95_low_pp": 0.22,
+    "ci_95_high_pp": 1.8,
+    "z_stat": 2.5,
+    "p_value": 0.0124476,
+    "control_aov_usd": 390.73,
+    "treatment_aov_usd": 391.23,
+    "welch_p_value": 0.8404,
+    "projected_annual_lift_usd": 65926.57,
+    "projected_annual_lift_ci_low_usd": 14230.57,
+    "projected_annual_lift_ci_high_usd": 117622.57
+  }
+}

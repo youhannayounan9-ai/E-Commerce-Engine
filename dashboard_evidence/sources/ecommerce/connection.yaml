@@ -1,0 +1,4 @@
+name: ecommerce
+type: duckdb
+options:
+  filename: ":memory:"

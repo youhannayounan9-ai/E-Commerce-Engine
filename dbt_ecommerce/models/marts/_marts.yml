@@ -1,0 +1,132 @@
+version: 2
+
+models:
+  - name: metricflow_time_spine
+    description: "Daily calendar time spine powering dbt Semantic Layer / MetricFlow time-series metrics."
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day
+        description: "Calendar date at daily grain."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_orders
+    description: "Order-grain analytical fact table joining reconciled financials with cleaned customer dimensions."
+    columns:
+      - name: order_id
+        description: "Primary key of the order."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Foreign key to stg_customers."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: status
+        description: "Order fulfillment status."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'cancelled', 'returned']
+      - name: paid_revenue
+        description: "Total reconciled payment amount (items_net + shipping_fee)."
+        data_tests:
+          - not_null
+
+  - name: fct_monthly_kpis
+    description: "18-row monthly executive KPI mart reconciling to Stage 02 SQL to $0.00 variance."
+    columns:
+      - name: order_month
+        description: "First day of the calendar month (UTC)."
+        data_tests:
+          - unique
+          - not_null
+      - name: total_orders
+        description: "Total checkout orders placed in the month."
+        data_tests:
+          - not_null
+      - name: delivered_orders
+        description: "Total delivered orders in the month."
+        data_tests:
+          - not_null
+      - name: net_revenue
+        description: "Total net item revenue after discounts across all orders."
+        data_tests:
+          - not_null
+      - name: delivered_net_revenue
+        description: "Total net item revenue for delivered orders only."
+        data_tests:
+          - not_null
+      - name: paid_revenue
+        description: "Total reconciled payment revenue (items_net + shipping_fee)."
+        data_tests:
+          - not_null
+      - name: delivered_aov
+        description: "Weighted average order value (delivered_net_revenue / delivered_orders)."
+        data_tests:
+          - not_null
+
+  - name: fct_channel_kpis
+    description: "Acquisition channel KPI mart with full revenue reconciliation and >=100 order threshold flag."
+    columns:
+      - name: acquisition_channel
+        description: "Marketing acquisition channel."
+        data_tests:
+          - unique
+          - not_null
+      - name: delivered_net_revenue
+        description: "Delivered net item revenue by channel."
+        data_tests:
+          - not_null
+
+  - name: dim_customer_rfm
+    description: "Active delivered-buyer RFM segmentation dimension (VIP, Loyal, Standard, At-Risk)."
+    columns:
+      - name: customer_id
+        description: "Unique delivered customer identifier."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: rfm_segment
+        description: "Assigned RFM customer tier."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['VIP', 'Loyal', 'Standard', 'At-Risk']
+      - name: monetary_usd
+        description: "Total delivered net spend in USD."
+        data_tests:
+          - not_null
+
+  - name: fct_retention
+    description: "Month-0 through Month-6 delivered-order customer retention cohort mart."
+    columns:
+      - name: cohort_month
+        description: "First delivered-order month for the customer cohort."
+        data_tests:
+          - not_null
+      - name: month_num
+        description: "Months elapsed since cohort_month (0 through 6)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4, 5, 6]
+                quote: false
+      - name: retention_pct
+        description: "Percentage of cohort active in month_num (M0 = 100.00%)."
+        data_tests:
+          - not_null

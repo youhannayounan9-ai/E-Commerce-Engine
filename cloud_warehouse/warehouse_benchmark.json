@@ -1,0 +1,23 @@
+{
+  "target": "Local DuckDB Dry-Run (MotherDuck-compatible SQL)",
+  "live_cloud_verified": false,
+  "row_counts": {
+    "mart_monthly_kpis": 18,
+    "mart_customer_rfm": 20520,
+    "mart_retention_cohorts": 105,
+    "events_partitioned": 600000
+  },
+  "partition_benchmark": {
+    "target_month": "2026-03",
+    "result_parity": true,
+    "unpartitioned_file_kb": 8565.89,
+    "partitioned_file_kb": 483.97,
+    "file_byte_reduction_pct": 94.35,
+    "unpartitioned_col_scan_kb": 3988.92,
+    "partitioned_col_scan_kb": 7.62,
+    "col_byte_reduction_pct": 99.81,
+    "unpartitioned_avg_ms": 21.29,
+    "partitioned_avg_ms": 7.96,
+    "speedup_x": 2.67
+  }
+}
