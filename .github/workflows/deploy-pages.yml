@@ -52,13 +52,12 @@ jobs:
 
       - name: Build Evidence.dev static BI app
         working-directory: dashboard_evidence
-        env:
-          # Configure base path automatically for GitHub Pages project sites
-          EVIDENCE_BASE_PATH: "/${{ github.event.repository.name }}"
         run: |
+          printf "\ndeployment:\n  basePath: /%s\n" "${{ github.event.repository.name }}" >> evidence.config.yaml
           npm ci || npm install
           npm run sources
           npm run build
+          touch build/.nojekyll
           cp ../dbt_ecommerce/target/static_index.html build/dbt-lineage.html
 
       - name: Upload GitHub Pages artifact

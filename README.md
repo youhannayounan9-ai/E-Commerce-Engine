@@ -3,7 +3,8 @@
 > **Full-Stack Analytics Engineering & Product Analytics Portfolio (Stages 01–08 Complete)**  
 > An end-to-end, CI-tested, zero-cost analytics platform over **1,157,500 deterministic rows** across **6 normalized relational tables** — spanning **Excel 365 Reconciliation (`XLOOKUP`/`SUMIFS`)**, **DuckDB SQL & Parquet**, **dbt-duckdb + MetricFlow Semantic Layer**, **Cloud Warehouse Partitioning (MotherDuck / BigQuery)**, **Polars Lazy-Frame EDA & Checkout A/B Testing**, **Interactive Evidence.dev BI Web App**, **Grounded AI Executive Digest**, and **Automated `pytest` SQL Trap Audit Guardrails**.
 
-[![CI Pipeline](https://img.shields.io/badge/CI-GitHub%20Actions%20Ready-16a34a?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![CI Pipeline](https://github.com/youhannayounan9-ai/E-Commerce-Engine/actions/workflows/ci.yml/badge.svg)](https://github.com/youhannayounan9-ai/E-Commerce-Engine/actions/workflows/ci.yml)
+[![Deploy BI Dashboard](https://github.com/youhannayounan9-ai/E-Commerce-Engine/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/youhannayounan9-ai/E-Commerce-Engine/actions/workflows/deploy-pages.yml)
 [![dbt + MetricFlow](https://img.shields.io/badge/dbt--duckdb-91%2F91%20PASS%20(0%20WARN)-FF694B?logo=dbt&logoColor=white)](dbt_ecommerce/)
 [![pytest Trap Audit](https://img.shields.io/badge/pytest%20Trap%20Audit-6%2F6%20PASS%20(3%2F3%20Bugs%20Caught)-0072B2?logo=pytest&logoColor=white)](tests/test_trap_audit.py)
 [![Excel 365 QA](https://img.shields.io/badge/Excel%20Reconciliation-%240.00%20Variance%20(7%2F7%20PASS)-217346?logo=microsoftexcel&logoColor=white)](excel_reconciliation/E-Commerce_Exec_Reconciliation.xlsx)
@@ -11,10 +12,10 @@
 
 ### Quick Links (Recruiter 30-Second Inspection)
 
-| Artifact | Description | Location / Live Target |
+| Artifact | Description | Location / Live URL |
 | :--- | :--- | :--- |
-| **Live BI Web App (Evidence.dev)** | 3-page F-pattern interactive BI app (`Executive Overview`, `Cohorts & RFM`, `A/B Test`) | [`dashboard_evidence/`](dashboard_evidence/) · GitHub Pages workflow in [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) |
-| **dbt Static DAG Lineage Docs** | Self-contained dbt lineage graph & column documentation (`13` models, `78` tests, `4` MetricFlow KPIs) | [`docs/static_index.html`](docs/static_index.html) (also published at `/dbt-lineage.html` on Pages) |
+| **Live BI Web App (Evidence.dev)** | 3-page F-pattern interactive BI app (`Executive Overview`, `Cohorts & RFM`, `A/B Test`) | **[Open Live Dashboard](https://youhannayounan9-ai.github.io/E-Commerce-Engine/)** · Source: [`dashboard_evidence/`](dashboard_evidence/) |
+| **dbt Static DAG Lineage Docs** | Self-contained dbt lineage graph & column documentation (`13` models, `78` tests, `4` MetricFlow KPIs) | **[Open Interactive dbt Lineage](https://youhannayounan9-ai.github.io/E-Commerce-Engine/dbt-lineage.html)** · Local: [`docs/static_index.html`](docs/static_index.html) |
 | **Excel Executive Reconciliation** | 3-tab formula-driven workbook (`XLOOKUP` / `SUMIFS`, native line chart, `7/7 PASS`) | [`excel_reconciliation/E-Commerce_Exec_Reconciliation.xlsx`](excel_reconciliation/E-Commerce_Exec_Reconciliation.xlsx) |
 | **Polars EDA & Checkout A/B Readout** | `0.23s` lazy-frame EDA, SRM check, two-proportion Z-test & Welch AOV guardrail (`SHIP`) | [`analytics_py/ab_test_and_eda_report.md`](analytics_py/ab_test_and_eda_report.md) |
 | **AI Executive Stakeholder Memo** | 1-page Context → Insight → Implication → Action digest (`25/25` dollar figures verified `<= $0.01`) | [`ai_digest/sample_ai_memo.md`](ai_digest/sample_ai_memo.md) |
