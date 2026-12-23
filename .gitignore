@@ -1,0 +1,40 @@
+# Local data artifacts (recreated deterministically by scripts/generate_data.py & sql/00_load_and_parquet.sql)
+data/
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+
+# Secrets & local environment files (NEVER commit credentials!)
+.env
+.env.*
+!.env.example
+*service-account*.json
+*-credentials.json
+gcp-key*.json
+
+# dbt build artifacts & logs
+dbt_ecommerce/target/
+dbt_ecommerce/logs/
+dbt_ecommerce/dbt_packages/
+.user.yml
+
+# Evidence.dev build caches & dependencies
+dashboard_evidence/node_modules/
+dashboard_evidence/.evidence/
+dashboard_evidence/build/
+
+# Local course/blueprint reference PDFs (keep repo focused on portfolio code)
+*-blueprint.pdf
+
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
